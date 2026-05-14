@@ -1,3 +1,9 @@
+# Platanus Build Night ft. Anthropic
+
+## 2026 - Caracas, Venezuela
+
+Repositorio de Carlos Eduardo Bastidas Sulvaran (`CBastidas707`) para Platanus Build Night 26 en Caracas.
+
 # Agent Desk
 
 Plataforma SaaS para crear agentes de IA configurables que pueden ser usados desde sistemas externos via API.
@@ -23,25 +29,11 @@ VITE_SUPABASE_URL=https://your-project-ref.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
 
-En Supabase, abre el SQL Editor y ejecuta los scripts SQL necesarios para crear:
+En Supabase, abre el SQL Editor y ejecuta las migraciones en `supabase/migrations`.
 
-- `profiles`
-- `agents`
-- `agent_logs`
-- `agent_conversations`
-- politicas RLS para usuarios autenticados
-- trigger para crear perfil al registrarse
+## Edge Functions
 
-## Edge Function `run-agent`
-
-La funcion vive en `supabase/functions/run-agent/index.ts`. Lee la configuracion del agente, llama a Groq y devuelve:
-
-- `reply`
-- `lead_score`
-- `intent`
-- `next_step`
-- `recommended_action`
-- `conversation_id`
+Las funciones viven en `supabase/functions`.
 
 Configura los secrets en Supabase:
 
@@ -50,10 +42,17 @@ supabase secrets set GROQ_API_KEY=gsk_your_groq_key
 supabase secrets set GROQ_MODEL=openai/gpt-oss-120b
 ```
 
-Despliega la funcion:
+Despliega las funciones que necesites:
 
 ```bash
 supabase functions deploy run-agent
+supabase functions deploy generate-agent
+supabase functions deploy generate-post
+supabase functions deploy telegram-setup
+supabase functions deploy telegram-webhook
+supabase functions deploy notion-setup
+supabase functions deploy setup-notion-databases
+supabase functions deploy delete-agent
 ```
 
 Levanta el proyecto:
@@ -72,7 +71,7 @@ npm run dev
 - `/agents/:id` detalle y API docs
 - `/agents/:id/playground` prueba contra la Edge Function `run-agent`
 - `/agents/:id/logs` historial desde `agent_logs`
-- `/settings` empresa, API Key y cerrar sesion
+- `/settings` empresa, API Key, Notion y cerrar sesion
 
 ## Notas
 
