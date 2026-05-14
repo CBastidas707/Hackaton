@@ -1,0 +1,4 @@
+ALTER TABLE agents
+  ADD COLUMN IF NOT EXISTS telegram_token TEXT,
+  ADD COLUMN IF NOT EXISTS telegram_username TEXT,
+  ADD COLUMN IF NOT EXISTS telegram_active BOOLEAN DEFAULT FALSE;

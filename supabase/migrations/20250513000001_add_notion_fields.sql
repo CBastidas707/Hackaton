@@ -1,0 +1,3 @@
+ALTER TABLE profiles
+  ADD COLUMN IF NOT EXISTS notion_api_key TEXT,
+  ADD COLUMN IF NOT EXISTS notion_db_id TEXT;
